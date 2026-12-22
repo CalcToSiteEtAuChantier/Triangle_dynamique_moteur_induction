@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le triangle des puissances d'un moteur à induction — figure dynamique</title>
+<style>
+ :root{
+  --p:#1f6fd1; --pertes:#64748b; --qm:#dc2626; --qf:#eab308; --s:#15803d;
+  --encre:#0f172a; --gris:#475569; --trait:#cbd5e1; --fond:#ffffff; --papier:#f8fafc;
+ }
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--fond);color:var(--encre);
+      font-family:"Segoe UI",Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5}
+ .cadre{max-width:1120px;margin:0 auto;padding:18px 20px 26px}
+ h1{font-size:21px;margin:0 0 2px}
+ .sous1{font-size:17px;font-weight:700;color:var(--encre);margin:4px 0 2px}
+ .sous2{font-size:14.5px;font-style:italic;color:var(--p);margin:0 0 16px}
+ .scene{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}
+ .arbre{text-align:center;margin-top:2px}
+ .arbre span{display:block;font-size:30px;font-weight:700;color:var(--p);font-variant-numeric:tabular-nums}
+ .arbre small{display:block;font-size:13.5px;color:var(--gris)}
+ .moteur{flex:0 0 404px}
+ .plaque{margin-bottom:6px}
+ .triangle{flex:1 1 520px;min-width:460px}
+ svg{display:block;width:100%;height:auto}
+ .barre{background:var(--papier);border:1px solid var(--trait);border-radius:10px;
+        padding:10px 14px;margin:12px auto 0;width:max-content;max-width:100%}
+ .ligne{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+ .ligne label{font-weight:600;white-space:nowrap}
+ input[type=range]{flex:0 0 210px;width:210px;accent-color:var(--p);height:24px}
+ .val{font-variant-numeric:tabular-nums;font-weight:700;font-size:19px;min-width:62px;text-align:right}
+ .boutons{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+ button{font:inherit;font-size:13px;padding:5px 11px;border:1px solid var(--trait);
+        background:#fff;border-radius:7px;cursor:pointer;color:var(--encre)}
+ button:hover{background:#eff6ff;border-color:var(--p)}
+ button.actif{background:var(--p);border-color:var(--p);color:#fff}
+ table{border-collapse:collapse;width:100%;margin-top:4px;font-variant-numeric:tabular-nums}
+ th,td{border-bottom:1px solid var(--trait);padding:7px 9px;text-align:right}
+ th:first-child,td:first-child{text-align:left}
+ thead th{font-size:13px;color:var(--gris);font-weight:600;border-bottom:2px solid var(--trait)}
+ .puce{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+ .note{background:#fef2f2;border-left:4px solid var(--qm);padding:11px 14px;
+       border-radius:0 8px 8px 0;margin-top:16px;font-size:14px}
+ .pied{margin-top:20px;padding-top:12px;border-top:1px solid var(--trait);
+       color:var(--gris);font-size:12.5px}
+ .rais{margin:26px 0 4px;padding:16px 18px;border-top:2px solid var(--trait);max-width:980px}
+ .rais h2{font-size:15px;letter-spacing:1.4px;margin:0 0 10px;color:var(--encre)}
+ .rais p{margin:0 0 9px}
+ .rais ul{margin:0 0 12px;padding-left:20px}
+ .rais li{margin:0 0 6px}
+ .rais .ccl{background:var(--papier);border-left:4px solid var(--p);
+            border-radius:0 8px 8px 0;padding:12px 15px;margin-top:4px}
+ .rais a{color:var(--p)}
+ .fixe{color:var(--qm);font-weight:700}
+</style>
+</head>
+<body>
+<div class="cadre">
+
+ <h1>Le triangle des puissances d'un moteur à induction</h1>
+ <p class="sous1">Le EM2555T-5, moteur de référence du cours&nbsp;4</p>
+ <p class="sous2">Avant de commencer à lire ce cours, déplacez le curseur de la charge de 0 à 100&nbsp;%, raisonnez et commencez à lire.</p>
+
+ <div class="scene">
+  <div class="moteur">
+   <div class="plaque"><svg aria-label="Plaque signaletique EM2555T-5" xmlns="http://www.w3.org/2000/svg" viewBox="18 18 724 472" font-family="Arial, Helvetica, sans-serif" fill="#111827"><rect x="30" y="30" width="700" height="448" rx="14" fill="#d1d5db" stroke="#374151" stroke-width="3"/><rect x="38" y="38" width="684" height="432" rx="9" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.5"/><circle cx="52" cy="52" r="6" fill="#9ca3af" stroke="#4b5563"/><circle cx="52" cy="456" r="6" fill="#9ca3af" stroke="#4b5563"/><circle cx="708" cy="52" r="6" fill="#9ca3af" stroke="#4b5563"/><circle cx="708" cy="456" r="6" fill="#9ca3af" stroke="#4b5563"/><text x="380.0" y="78" text-anchor="middle" font-size="22" font-weight="bold" letter-spacing="2">EM2555T-5</text><rect x="64.0" y="104" width="205.33333333333334" height="48" rx="4" fill="#f9fafb" stroke="#9ca3af"/><text x="74.0" y="122" font-size="12" fill="#4b5563" font-weight="bold">HP</text><text x="259.33333333333337" y="142" font-size="19" text-anchor="end" font-weight="bold">100</text><rect x="277.33333333333337" y="104" width="205.33333333333334" height="48" rx="4" fill="#f9fafb" stroke="#9ca3af"/><text x="287.33333333333337" y="122" font-size="12" fill="#4b5563" font-weight="bold">VOLT</text><text x="472.66666666666674" y="142" font-size="19" text-anchor="end" font-weight="bold">575</text><rect x="490.6666666666667" y="104" width="205.33333333333334" height="48" rx="4" fill="#f9fafb" stroke="#9ca3af"/><text x="500.6666666666667" y="122" font-size="12" fill="#4b5563" font-weight="bold">AMP</text><text x="686.0" y="142" font-size="19" text-anchor="end" font-weight="bold">93</text><rect x="64.0" y="162" width="205.33333333333334" height="48" rx="4" fill="#f9fafb" stroke="#9ca3af"/><text x="74.0" y="180" font-size="12" fill="#4b5563" font-weight="bold">RPM</text><text x="259.33333333333337" y="200" font-size="19" text-anchor="end" font-weight="bold">1780</text><rect x="277.33333333333337" y="162" width="205.33333333333334" height="48" rx="4" fill="#f9fafb" stroke="#9ca3af"/><text x="287.33333333333337" y="180" font-size="12" fill="#4b5563" font-weight="bold">HZ</text><text x="472.66666666666674" y="200" font-size="19" text-anchor="end" font-weight="bold">60</text><rect x="490.6666666666667" y="162" width="205.33333333333334" height="48" rx="4" fill="#f9fafb" stroke="#9ca3af"/><text x="500.6666666666667" y="180" font-size="12" fill="#4b5563" font-weight="bold">PH</text><text x="686.0" y="200" font-size="19" text-anchor="end" font-weight="bold">3</text><rect x="64.0" y="220" width="205.33333333333334" height="48" rx="4" fill="#f9fafb" stroke="#9ca3af"/><text x="74.0" y="238" font-size="12" fill="#4b5563" font-weight="bold">FRAME</text><text x="259.33333333333337" y="258" font-size="19" text-anchor="end" font-weight="bold">404T</text><rect x="277.33333333333337" y="220" width="205.33333333333334" height="48" rx="4" fill="#f9fafb" stroke="#9ca3af"/><text x="287.33333333333337" y="238" font-size="12" fill="#4b5563" font-weight="bold">SER.F.</text><text x="472.66666666666674" y="258" font-size="19" text-anchor="end" font-weight="bold">1.15</text><rect x="490.6666666666667" y="220" width="205.33333333333334" height="48" rx="4" fill="#f9fafb" stroke="#9ca3af"/><text x="500.6666666666667" y="238" font-size="12" fill="#4b5563" font-weight="bold">DES</text><text x="686.0" y="258" font-size="19" text-anchor="end" font-weight="bold">A</text><rect x="64.0" y="278" width="205.33333333333334" height="48" rx="4" fill="#f9fafb" stroke="#9ca3af"/><text x="74.0" y="296" font-size="12" fill="#4b5563" font-weight="bold">KVA-CODE</text><text x="259.33333333333337" y="316" font-size="19" text-anchor="end" font-weight="bold">H</text><rect x="277.33333333333337" y="278" width="205.33333333333334" height="48" rx="4" fill="#f9fafb" stroke="#9ca3af"/><text x="287.33333333333337" y="296" font-size="12" fill="#4b5563" font-weight="bold">CLASS</text><text x="472.66666666666674" y="316" font-size="19" text-anchor="end" font-weight="bold">F</text><rect x="490.6666666666667" y="278" width="205.33333333333334" height="48" rx="4" fill="#f9fafb" stroke="#9ca3af"/><text x="500.6666666666667" y="296" font-size="12" fill="#4b5563" font-weight="bold">RATING</text><text x="686.0" y="316" font-size="15" text-anchor="end" font-weight="bold">40C AMB-CONT</text><rect x="64.0" y="336" width="205.33333333333334" height="48" rx="4" fill="#f9fafb" stroke="#9ca3af"/><text x="74.0" y="354" font-size="12" fill="#4b5563" font-weight="bold">NEMA-NOM-EFF</text><text x="259.33333333333337" y="374" font-size="19" text-anchor="end" font-weight="bold">95.4</text><rect x="277.33333333333337" y="336" width="205.33333333333334" height="48" rx="4" fill="#f9fafb" stroke="#9ca3af"/><text x="287.33333333333337" y="354" font-size="12" fill="#4b5563" font-weight="bold">PF</text><text x="472.66666666666674" y="374" font-size="19" text-anchor="end" font-weight="bold">83</text><rect x="490.6666666666667" y="336" width="205.33333333333334" height="48" rx="4" fill="#f9fafb" stroke="#9ca3af"/><text x="500.6666666666667" y="354" font-size="12" fill="#4b5563" font-weight="bold">ENCL</text><text x="686.0" y="374" font-size="19" text-anchor="end" font-weight="bold">OPSB</text><rect x="64.0" y="394" width="312.0" height="48" rx="4" fill="#f9fafb" stroke="#9ca3af"/><text x="74.0" y="412" font-size="12" fill="#4b5563" font-weight="bold">DE BRG</text><text x="366.0" y="432" font-size="19" text-anchor="end" font-weight="bold">6316</text><rect x="384.0" y="394" width="312.0" height="48" rx="4" fill="#f9fafb" stroke="#9ca3af"/><text x="394.0" y="412" font-size="12" fill="#4b5563" font-weight="bold">ODE BRG</text><text x="686.0" y="432" font-size="19" text-anchor="end" font-weight="bold">6312</text></svg></div>
+   <svg viewBox="292 88 930 582" aria-label="Moteur à induction triphasé">
+    <defs>
+     <linearGradient id="corps" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#60a5fa"/><stop offset=".18" stop-color="#3b82f6"/>
+      <stop offset=".55" stop-color="#1d4ed8"/><stop offset="1" stop-color="#172554"/></linearGradient>
+     <linearGradient id="flasque" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b82f6"/><stop offset=".5" stop-color="#1e40af"/><stop offset="1" stop-color="#111f45"/></linearGradient>
+     <linearGradient id="capot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2563eb"/><stop offset=".5" stop-color="#1b3fa8"/><stop offset="1" stop-color="#101c40"/></linearGradient>
+     <linearGradient id="arbre" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f1f5f9"/><stop offset=".35" stop-color="#cbd5e1"/>
+      <stop offset=".7" stop-color="#7c8ea3"/><stop offset="1" stop-color="#475569"/></linearGradient>
+     <linearGradient id="socle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#475569"/><stop offset="1" stop-color="#1e293b"/></linearGradient>
+     <linearGradient id="boite" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b82f6"/><stop offset=".45" stop-color="#1d4ed8"/><stop offset="1" stop-color="#15215c"/></linearGradient>
+     <radialGradient id="ombre" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#0f172a" stop-opacity=".30"/><stop offset="1" stop-color="#0f172a" stop-opacity="0"/></radialGradient>
+    </defs>
+    <ellipse cx="730" cy="636" rx="430" ry="34" fill="url(#ombre)"/>
+    <rect x="372" y="556" width="690" height="26" rx="6" fill="url(#socle)"/>
+    <rect x="398" y="582" width="104" height="34" rx="5" fill="url(#socle)"/>
+    <ellipse cx="450" cy="599" rx="13" ry="8" fill="#0f172a" opacity=".55"/>
+    <rect x="980" y="582" width="104" height="34" rx="5" fill="url(#socle)"/>
+    <ellipse cx="1032" cy="599" rx="13" ry="8" fill="#0f172a" opacity=".55"/>
+    <rect x="336" y="206" width="94" height="352" rx="24" fill="url(#capot)"/>
+    <rect x="344" y="214" width="78" height="336" rx="20" fill="#1e3a8a" opacity=".55"/>
+    <path d="M 356 268 l 50 0 l -14 26 l -50 0 z" fill="#0b1536" opacity=".78"/>
+    <path d="M 356 268 l 50 0 l -3 5 l -50 0 z" fill="#93c5fd" opacity=".30"/>
+    <path d="M 356 316 l 50 0 l -14 26 l -50 0 z" fill="#0b1536" opacity=".78"/>
+    <path d="M 356 316 l 50 0 l -3 5 l -50 0 z" fill="#93c5fd" opacity=".30"/>
+    <path d="M 356 364 l 50 0 l -14 26 l -50 0 z" fill="#0b1536" opacity=".78"/>
+    <path d="M 356 364 l 50 0 l -3 5 l -50 0 z" fill="#93c5fd" opacity=".30"/>
+    <path d="M 356 412 l 50 0 l -14 26 l -50 0 z" fill="#0b1536" opacity=".78"/>
+    <path d="M 356 412 l 50 0 l -3 5 l -50 0 z" fill="#93c5fd" opacity=".30"/>
+    <path d="M 356 460 l 50 0 l -14 26 l -50 0 z" fill="#0b1536" opacity=".78"/>
+    <path d="M 356 460 l 50 0 l -3 5 l -50 0 z" fill="#93c5fd" opacity=".30"/>
+    <path d="M 356 508 l 50 0 l -14 26 l -50 0 z" fill="#0b1536" opacity=".78"/>
+    <path d="M 356 508 l 50 0 l -3 5 l -50 0 z" fill="#93c5fd" opacity=".30"/>
+    <rect x="414" y="200" width="22" height="364" rx="9" fill="#1e3a8a"/>
+    <rect x="424" y="188" width="520" height="376" rx="22" fill="url(#corps)"/>
+    <rect x="436" y="192" width="7" height="368" rx="3" fill="#0b1536" opacity=".22"/>
+    <rect x="932" y="192" width="7" height="368" rx="3" fill="#0b1536" opacity=".22"/>
+    <rect x="430" y="200" width="508" height="42" rx="16" fill="#bfdbfe" opacity=".26"/>
+    <rect x="938" y="214" width="98" height="324" rx="22" fill="url(#flasque)"/>
+    <path d="M 956 300 l 44 0 l -12 24 l -44 0 z" fill="#0b1536" opacity=".70"/>
+    <path d="M 956 300 l 44 0 l -3 5 l -44 0 z" fill="#93c5fd" opacity=".28"/>
+    <path d="M 956 344 l 44 0 l -12 24 l -44 0 z" fill="#0b1536" opacity=".70"/>
+    <path d="M 956 344 l 44 0 l -3 5 l -44 0 z" fill="#93c5fd" opacity=".28"/>
+    <path d="M 956 388 l 44 0 l -12 24 l -44 0 z" fill="#0b1536" opacity=".70"/>
+    <path d="M 956 388 l 44 0 l -3 5 l -44 0 z" fill="#93c5fd" opacity=".28"/>
+    <path d="M 956 432 l 44 0 l -12 24 l -44 0 z" fill="#0b1536" opacity=".70"/>
+    <path d="M 956 432 l 44 0 l -3 5 l -44 0 z" fill="#93c5fd" opacity=".28"/>
+    <path d="M 956 476 l 44 0 l -12 24 l -44 0 z" fill="#0b1536" opacity=".70"/>
+    <path d="M 956 476 l 44 0 l -3 5 l -44 0 z" fill="#93c5fd" opacity=".28"/>
+    <ellipse cx="1036" cy="376" rx="18" ry="140" fill="#1e40af"/>
+    <ellipse cx="1036" cy="376" rx="11" ry="86" fill="#0f1f4d" opacity=".65"/>
+    <rect x="1030" y="350" width="150" height="52" rx="10" fill="url(#arbre)"/>
+    <rect x="1082" y="344" width="46" height="12" rx="4" fill="#64748b"/>
+    <ellipse cx="1180" cy="376" rx="9" ry="26" fill="#94a3b8"/>
+    <rect x="636" y="104" width="206" height="88" rx="10" fill="url(#boite)"/>
+    <rect x="628" y="96" width="222" height="22" rx="8" fill="#2563eb"/>
+    <circle cx="652" cy="107" r="6" fill="#0b1536" opacity=".7"/>
+    <circle cx="826" cy="107" r="6" fill="#0b1536" opacity=".7"/>
+    <rect x="842" y="128" width="40" height="34" rx="8" fill="#334155"/>
+    <rect x="876" y="134" width="26" height="22" rx="6" fill="#1e293b"/>
+   </svg>
+   <div class="arbre"><span id="etiqArbre">0,0 HP</span><small>à l'arbre</small></div>
+  </div>
+
+  <div class="triangle">
+   <svg viewBox="0 0 622 400" aria-label="Triangle des puissances">
+    <g id="grille"></g>
+    <line x1="60" y1="340" x2="560" y2="340" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="60" y1="340" x2="60" y2="22" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="18" y="180" font-size="13" fill="#475569" text-anchor="middle" transform="rotate(-90 18 180)">puissance réactive Q (kvar)</text>
+
+    <g id="chemin"></g>
+    <rect id="bPm" x="60" y="337" width="0" height="5" rx="2" fill="#1f6fd1"/>
+    <rect id="bPe" x="60" y="337" width="0" height="5" rx="2" fill="#64748b"/>
+    <rect id="bQm" x="0"  y="0" width="5" height="0" rx="2" fill="#dc2626"/>
+    <rect id="bQf" x="0"  y="0" width="5" height="0" rx="2" fill="#eab308"/>
+
+    <line id="hypo" x1="60" y1="340" x2="60" y2="340" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
+    <path id="arc" d="" fill="none" stroke="#15803d" stroke-width="1.6" opacity=".85"/>
+    <text id="etiqPhi" x="0" y="0" font-size="14" font-weight="bold" fill="#15803d">φ</text>
+    <text id="etiqS"   x="0" y="0" font-size="14" font-weight="bold" fill="#15803d" text-anchor="middle"></text>
+    <text id="etiqP"   x="0" y="0" font-size="14" font-weight="bold" fill="#1f6fd1" text-anchor="middle"></text>
+    <text id="etiqQ"   x="0" y="0" font-size="14" font-weight="bold" fill="#a16207" text-anchor="start"></text>
+    <line id="reper" x1="60" y1="0" x2="560" y2="0" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="5 4" opacity=".75"/>
+    <text id="etiqRep" x="554" y="0" font-size="12.5" font-weight="bold" fill="#dc2626" text-anchor="end"></text>
+   </svg>
+  <div class="barre">
+  <div class="ligne">
+  <label for="x">Charge sur l'arbre</label>
+  <input id="x" type="range" min="0" max="100" step="1" value="100">
+  <span class="val"><span id="vx">100</span>&nbsp;%</span>
+  </div>
+  <div class="boutons">
+  <button type="button" data-c="0">À vide</button>
+  <button type="button" data-c="25">25 %</button>
+  <button type="button" data-c="50">50 %</button>
+  <button type="button" data-c="75">75 %</button>
+  <button type="button" data-c="100">Pleine charge</button>
+  </div>
+  </div>
+  </div>
+ </div>
+
+
+</div>
+
+
+ <div class="rais">
+  <h2>RAISONNEMENT</h2>
+  <p>Déplacez le curseur de 0 à 100&nbsp;% et regardez les deux côtés du triangle&nbsp;:</p>
+  <ul>
+   <li>Le côté bleu <b>P</b> passe de 1,3 à 78,2&nbsp;kW. Il suit l'arbre&nbsp;: il est multiplié par 60.</li>
+   <li>Le côté vertical <b>Q</b> ne passe que de 33,3 à 49,6&nbsp;kvar. Il n'est multiplié que par une fois et demie.</li>
+   <li>Dans ce Q, la part <span class="fixe">magnétisante Q<sub>m</sub></span> reste à 30,91&nbsp;kvar à toutes les charges&nbsp;: elle aimante le fer du stator et du rotor, et le flux dépend de la tension et de la fréquence, pas de la charge. Seule la part de dispersion, en jaune, grandit avec le courant&nbsp;: 2,4&nbsp;kvar à vide, 18,7&nbsp;kvar à pleine charge.</li>
+   <li>L'angle φ se referme de 87,8° à 32,4°, c'est-à-dire que le facteur de puissance monte de 0,04 à 0,84. Ce n'est donc pas Q qui s'emballe&nbsp;: c'est P qui rattrape Q.</li>
+  </ul>
+  <div class="ccl">
+   <p style="margin:0"><b>Conclusion.</b> Puisque Q<sub>m</sub> ne bouge pas, un banc de condensateurs fixe suffit, et la puissance réactive à compenser se calcule simplement. Un cours ultérieur traitera le sujet.</p>
+  </div>
+ </div>
+</div>
+
+<script>
+(function(){
+ "use strict";
+ // ---- modele du moteur de reference (identique a celui du cours) ----
+ var QM = 30.91, K = 0.00218206, U = 575, PMECA = 74.60, P0 = 1.27, PJ = 2.33;
+
+ function etat(x){                       // x : 0 a 1
+   var Pm = PMECA * x;
+   var Pe = P0 + PJ * x * x;
+   var P  = Pm + Pe;
+   var d  = 1 - 4*K*(QM + K*P*P);
+   var Q  = (1 - Math.sqrt(d)) / (2*K);
+   var S  = Math.hypot(P, Q);
+   return {Pm:Pm, Pe:Pe, P:P, Qm:QM, Qf:Q-QM, Q:Q, S:S,
+           I:S*1000/(1.732*U), pf:P/S, phi:Math.acos(P/S)*180/Math.PI};
+ }
+
+ // ---- echelles du dessin ----
+ var X0 = 60, Y0 = 340, PXKW = 5.6, PXKVAR = 5.6;   // origine et pixels par unite
+ function px(p){ return X0 + p*PXKW; }
+ function py(q){ return Y0 - q*PXKVAR; }
+
+ // chemin suivi par le sommet du triangle, de 0 a 100 % de charge
+ (function(){
+   var g = document.getElementById("chemin"), NS = "http://www.w3.org/2000/svg", d = [], c;
+   for (c = 0; c <= 100; c += 2) { var e = etat(c/100); d.push(px(e.P).toFixed(1)+","+py(e.Q).toFixed(1)); }
+   var pl = document.createElementNS(NS,"polyline");
+   pl.setAttribute("points", d.join(" ")); pl.setAttribute("fill","none");
+   pl.setAttribute("stroke","#0f172a"); pl.setAttribute("stroke-width","1.3");
+   pl.setAttribute("stroke-dasharray","3 3"); pl.setAttribute("opacity",".55");
+   g.appendChild(pl);
+   [0,25,50,75,100].forEach(function(c){ var e = etat(c/100);
+     var o = document.createElementNS(NS,"circle");
+     o.setAttribute("cx", px(e.P)); o.setAttribute("cy", py(e.Q));
+     o.setAttribute("r", 3.4); o.setAttribute("fill","#0f172a"); o.setAttribute("opacity",".65");
+     g.appendChild(o); });
+ })();
+
+ // grille de fond
+ var g = "";
+ for (var kw=0; kw<=80; kw+=10) g += '<line x1="'+px(kw)+'" y1="22" x2="'+px(kw)+'" y2="340" stroke="#e2e8f0" stroke-width="1"/>';
+ for (var kv=0; kv<=50; kv+=10) g += '<line x1="60" y1="'+py(kv)+'" x2="560" y2="'+py(kv)+'" stroke="#e2e8f0" stroke-width="1"/>';
+ document.getElementById("grille").innerHTML = g;
+
+ var el = {};
+ ["bPm","bPe","bQm","bQf","hypo","arc","etiqPhi","etiqS","etiqP","etiqQ","reper","etiqRep",
+  "etiqArbre","vx"]
+  .forEach(function(k){ el[k] = document.getElementById(k); });
+
+ function n(v,d){ return v.toFixed(d).replace(".", ","); }
+
+ function dessiner(pc){
+   var e = etat(pc/100);
+   var xP = px(e.P), yQ = py(e.Q), yQm = py(e.Qm);
+
+   el.bPm.setAttribute("width", Math.max(0, e.Pm*PXKW));
+   el.bPe.setAttribute("x", px(e.Pm));
+   el.bPe.setAttribute("width", Math.max(0, e.Pe*PXKW));
+
+   el.bQm.setAttribute("x", xP - 2.5);
+   el.bQm.setAttribute("y", yQm);
+   el.bQm.setAttribute("height", Math.max(0, e.Qm*PXKVAR));
+   el.bQf.setAttribute("x", xP - 2.5);
+   el.bQf.setAttribute("y", yQ);
+   el.bQf.setAttribute("height", Math.max(0, e.Qf*PXKVAR));
+
+   el.hypo.setAttribute("x2", xP); el.hypo.setAttribute("y2", yQ);
+
+   var r = 54, a = Math.atan2(e.Q, e.P);
+   el.arc.setAttribute("d", "M "+(X0+r)+" "+Y0+" A "+r+" "+r+" 0 0 0 "+
+                        (X0 + r*Math.cos(a))+" "+(Y0 - r*Math.sin(a)));
+   var tphi = "φ = " + n(e.phi,1) + "°";
+   var lphi = 7.0 * tphi.length;                 // largeur estimee du texte
+   var xphi = X0 + (r+20)*Math.cos(a/2);
+   if (xphi + lphi > xP - 6) {                   // triangle etroit : on aligne a droite
+     el.etiqPhi.setAttribute("text-anchor", "end");
+     el.etiqPhi.setAttribute("x", Math.max(xP - 6, X0 + lphi + 18));
+   } else {
+     el.etiqPhi.setAttribute("text-anchor", "start");
+     el.etiqPhi.setAttribute("x", xphi);
+   }
+   el.etiqPhi.setAttribute("y", Y0 - (r+20)*Math.sin(a/2) + 5);
+   el.etiqPhi.textContent = tphi;
+
+   el.etiqS.setAttribute("x", Math.max(xP, 102));
+   el.etiqS.setAttribute("y", yQ - 12);
+   el.etiqS.textContent = "S = " + n(e.S,1) + " kVA";
+
+   el.etiqP.setAttribute("x", (X0+xP)/2);
+   el.etiqP.setAttribute("y", Y0 + 30);
+   el.etiqP.textContent = "P = " + n(e.P,1) + " kW";
+
+   el.etiqQ.setAttribute("x", xP + 13);
+   el.etiqQ.setAttribute("y", (Y0 + yQ)/2 + 5);
+   el.etiqQ.textContent = "Q = " + n(e.Q,1) + " kvar";
+
+   el.reper.setAttribute("y1", yQm); el.reper.setAttribute("y2", yQm);
+   el.etiqRep.setAttribute("text-anchor", "start");
+   if (xP <= 378) {                       // place a droite du cote Q, sous la ligne pointillee
+     el.etiqRep.setAttribute("x", xP + 12);
+     el.etiqRep.setAttribute("y", yQm + 16);
+   } else {                               // forte charge : a gauche, au-dessus de la ligne
+     el.etiqRep.setAttribute("x", 66);
+     el.etiqRep.setAttribute("y", yQm + 18);
+   }
+   el.etiqRep.textContent = "Q m constante = 30,91 kvar";
+
+   el.etiqArbre.textContent = n(pc,1) + " HP";
+
+   el.vx.textContent  = pc;
+
+   Array.prototype.forEach.call(document.querySelectorAll(".boutons button"), function(b){
+     b.classList.toggle("actif", Number(b.dataset.c) === pc);
+   });
+ }
+
+ var curseur = document.getElementById("x");
+ curseur.addEventListener("input", function(){ dessiner(Number(curseur.value)); });
+ Array.prototype.forEach.call(document.querySelectorAll(".boutons button"), function(b){
+   b.addEventListener("click", function(){
+     curseur.value = b.dataset.c;
+     dessiner(Number(b.dataset.c));
+   });
+ });
+
+ dessiner(100);
+})();
+</script>
+</body>
+</html>
