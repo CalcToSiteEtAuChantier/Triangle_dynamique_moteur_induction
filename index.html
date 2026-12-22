@@ -136,7 +136,7 @@
   </div>
 
   <div class="triangle">
-   <svg viewBox="0 0 622 400" aria-label="Triangle des puissances">
+   <svg viewBox="0 -62 622 462" aria-label="Triangle des puissances">
     <g id="grille"></g>
     <line x1="60" y1="340" x2="560" y2="340" stroke="#94a3b8" stroke-width="1.5"/>
     <line x1="60" y1="340" x2="60" y2="22" stroke="#94a3b8" stroke-width="1.5"/>
@@ -151,6 +151,17 @@
     <line id="hypo" x1="60" y1="340" x2="60" y2="340" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
     <path id="arc" d="" fill="none" stroke="#15803d" stroke-width="1.6" opacity=".85"/>
     <text id="etiqPhi" x="0" y="0" font-size="14" font-weight="bold" fill="#15803d">φ</text>
+    <g id="bloc" font-size="12.5">
+     <rect x="60" y="-56" width="11" height="11" rx="2" fill="#dc2626"/>
+     <text x="78" y="-46" fill="#334155">Q<tspan font-size="9" dy="3">m</tspan><tspan dy="-3"> magnétisante — constante</tspan></text>
+     <text id="blQm" x="430" y="-46" text-anchor="end" font-weight="bold" fill="#dc2626"></text>
+     <rect x="60" y="-38" width="11" height="11" rx="2" fill="#eab308"/>
+     <text x="78" y="-28" fill="#334155">Q<tspan font-size="9" dy="3">f</tspan><tspan dy="-3"> de dispersion — varie avec la charge</tspan></text>
+     <text id="blQf" x="430" y="-28" text-anchor="end" font-weight="bold" fill="#a16207"></text>
+     <line x1="60" y1="-20" x2="430" y2="-20" stroke="#cbd5e1"/>
+     <text x="78" y="-4" font-weight="bold" fill="#0f172a">Q du côté vertical</text>
+     <text id="blQ" x="430" y="-4" text-anchor="end" font-weight="bold" fill="#0f172a"></text>
+    </g>
     <text id="etiqS"   x="0" y="0" font-size="14" font-weight="bold" fill="#15803d" text-anchor="middle"></text>
     <text id="etiqP"   x="0" y="0" font-size="14" font-weight="bold" fill="#1f6fd1" text-anchor="middle"></text>
     <text id="etiqQ"   x="0" y="0" font-size="14" font-weight="bold" fill="#a16207" text-anchor="start"></text>
@@ -239,7 +250,7 @@
 
  var el = {};
  ["bPm","bPe","bQm","bQf","hypo","arc","etiqPhi","etiqS","etiqP","etiqQ","reper","etiqRep",
-  "etiqArbre","vx"]
+  "etiqArbre","vx","blQm","blQf","blQ"]
   .forEach(function(k){ el[k] = document.getElementById(k); });
 
  function n(v,d){ return v.toFixed(d).replace(".", ","); }
@@ -285,9 +296,10 @@
    el.etiqP.setAttribute("y", Y0 + 30);
    el.etiqP.textContent = "P = " + n(e.P,1) + " kW";
 
-   el.etiqQ.setAttribute("x", xP + 13);
-   el.etiqQ.setAttribute("y", (Y0 + yQ)/2 + 5);
-   el.etiqQ.textContent = "Q = " + n(e.Q,1) + " kvar";
+   el.etiqQ.textContent = "";
+   el.blQm.textContent = n(e.Qm,2) + " kvar";
+   el.blQf.textContent = n(e.Qf,1) + " kvar";
+   el.blQ.textContent  = n(e.Q,1)  + " kvar";
 
    el.reper.setAttribute("y1", yQm); el.reper.setAttribute("y2", yQm);
    el.etiqRep.setAttribute("text-anchor", "start");
@@ -298,7 +310,7 @@
      el.etiqRep.setAttribute("x", 66);
      el.etiqRep.setAttribute("y", yQm + 18);
    }
-   el.etiqRep.textContent = "Q m constante = 30,91 kvar";
+   el.etiqRep.textContent = "";
 
    el.etiqArbre.textContent = n(pc,1) + " HP";
 
