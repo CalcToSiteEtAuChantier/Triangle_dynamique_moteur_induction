@@ -136,7 +136,7 @@
   </div>
 
   <div class="triangle">
-   <svg viewBox="0 0 622 462" aria-label="Triangle des puissances">
+   <svg viewBox="0 0 622 482" aria-label="Triangle des puissances">
     <g id="grille"></g>
     <line x1="60" y1="340" x2="560" y2="340" stroke="#94a3b8" stroke-width="1.5"/>
     <line x1="60" y1="340" x2="60" y2="22" stroke="#94a3b8" stroke-width="1.5"/>
@@ -152,15 +152,24 @@
     <path id="arc" d="" fill="none" stroke="#15803d" stroke-width="1.6" opacity=".85"/>
     <text id="etiqPhi" x="0" y="0" font-size="14" font-weight="bold" fill="#15803d">φ</text>
     <g id="bloc" font-size="12.5">
-     <rect x="60" y="396" width="11" height="11" rx="2" fill="#8C1D40"/>
-     <text x="78" y="406" fill="#334155">Q<tspan font-size="9" dy="3">m</tspan><tspan dy="-3"> magnétisante — constante</tspan></text>
-     <text id="blQm" x="430" y="406" text-anchor="end" font-weight="bold" fill="#8C1D40"></text>
-     <rect x="60" y="414" width="11" height="11" rx="2" fill="#D97706"/>
-     <text x="78" y="424" fill="#334155">Q<tspan font-size="9" dy="3">f</tspan><tspan dy="-3"> de fuite — croît avec le courant</tspan></text>
-     <text id="blQf" x="430" y="424" text-anchor="end" font-weight="bold" fill="#D97706"></text>
-     <line x1="60" y1="432" x2="430" y2="432" stroke="#cbd5e1"/>
-     <text x="78" y="448" font-weight="bold" fill="#0f172a">Q du côté vertical</text>
-     <text id="blQ" x="430" y="448" text-anchor="end" font-weight="bold" fill="#0f172a"></text>
+     <rect x="60" y="352" width="11" height="11" rx="2" fill="#1f6fd1"/>
+     <text x="78" y="362" fill="#334155">P<tspan font-size="9" dy="3">méca</tspan><tspan dy="-3"> à l'arbre</tspan></text>
+     <text id="blPm" x="430" y="362" text-anchor="end" font-weight="bold" fill="#1f6fd1"></text>
+     <rect x="60" y="370" width="11" height="11" rx="2" fill="#93c5fd"/>
+     <text x="78" y="380" fill="#334155">pertes dans le moteur</text>
+     <text id="blPe" x="430" y="380" text-anchor="end" font-weight="bold" fill="#60a5fa"></text>
+     <line x1="60" y1="388" x2="430" y2="388" stroke="#cbd5e1"/>
+     <text x="78" y="404" font-weight="bold" fill="#0f172a">P du côté horizontal</text>
+     <text id="blP" x="430" y="404" text-anchor="end" font-weight="bold" fill="#0f172a"></text>
+     <rect x="60" y="418" width="11" height="11" rx="2" fill="#8C1D40"/>
+     <text x="78" y="428" fill="#334155">Q<tspan font-size="9" dy="3">m</tspan><tspan dy="-3"> magnétisante — constante</tspan></text>
+     <text id="blQm" x="430" y="428" text-anchor="end" font-weight="bold" fill="#8C1D40"></text>
+     <rect x="60" y="436" width="11" height="11" rx="2" fill="#D97706"/>
+     <text x="78" y="446" fill="#334155">Q<tspan font-size="9" dy="3">f</tspan><tspan dy="-3"> de fuite — croît avec le courant</tspan></text>
+     <text id="blQf" x="430" y="446" text-anchor="end" font-weight="bold" fill="#D97706"></text>
+     <line x1="60" y1="454" x2="430" y2="454" stroke="#cbd5e1"/>
+     <text x="78" y="470" font-weight="bold" fill="#0f172a">Q du côté vertical</text>
+     <text id="blQ" x="430" y="470" text-anchor="end" font-weight="bold" fill="#0f172a"></text>
     </g>
     <text id="etiqS"   x="0" y="0" font-size="14" font-weight="bold" fill="#15803d" text-anchor="middle"></text>
     <text id="etiqP"   x="0" y="0" font-size="14" font-weight="bold" fill="#1f6fd1" text-anchor="middle"></text>
@@ -250,7 +259,7 @@
 
  var el = {};
  ["bPm","bPe","bQm","bQf","hypo","arc","etiqPhi","etiqS","etiqP","etiqQ","reper","etiqRep",
-  "etiqArbre","vx","blQm","blQf","blQ"]
+  "etiqArbre","vx","blPm","blPe","blP","blQm","blQf","blQ"]
   .forEach(function(k){ el[k] = document.getElementById(k); });
 
  function n(v,d){ return v.toFixed(d).replace(".", ","); }
@@ -292,11 +301,12 @@
    el.etiqS.setAttribute("y", yQ - 12);
    el.etiqS.textContent = "S = " + n(e.S,1) + " kVA";
 
-   el.etiqP.setAttribute("x", (X0+xP)/2);
-   el.etiqP.setAttribute("y", Y0 + 30);
-   el.etiqP.textContent = "P = " + n(e.P,1) + " kW";
+   el.etiqP.textContent = "";   // la valeur de P est maintenant dans le bloc de lecture
 
    el.etiqQ.textContent = "";
+   el.blPm.textContent = n(e.Pm,1) + " kW";
+   el.blPe.textContent = n(e.Pe,2) + " kW";
+   el.blP.textContent  = n(e.P,1)  + " kW";
    el.blQm.textContent = n(e.Qm,2) + " kvar";
    el.blQf.textContent = n(e.Qf,1) + " kvar";
    el.blQ.textContent  = n(e.Q,1)  + " kvar";
